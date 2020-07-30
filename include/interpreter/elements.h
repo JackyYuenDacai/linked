@@ -26,6 +26,7 @@ class Element{
     */
    string text;
    vector<Element*> childs;
+   static Element* detachTextToChild(Element* parent,int pos,int start_index, int end_index);
 
 };
 #endif

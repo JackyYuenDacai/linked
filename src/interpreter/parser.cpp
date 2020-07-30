@@ -18,22 +18,16 @@ int parse(Element *root)
         if (next_index == -1)
         {
 
-                LINKED_LOG(LINKED_ERROR_NO_MATCH, "no matched \')\'");
-                return LINKED_ERROR_NO_MATCH;
+            LINKED_LOG(LINKED_ERROR_NO_MATCH, "no matched \')\'");
+            return LINKED_ERROR_NO_MATCH;
         }
         else
         {
             //Push argument list
-            string arguments = root->text.substr(0, 1+next_index);
-            root->childs.insert(root->childs.begin(), new Element(root));
-            root->text.erase(0, 1+next_index);
-            root->childs[0]->text = arguments;
+            Element::detachTextToChild(root,0,0, 1 + next_index);
 
             //Push code block
-            string code_block = root->text.substr(1, root->text.size()-2);
-            root->childs.push_back(new Element(root));
-            root->text.erase(root->text.size());
-            root->childs.back()->text = code_block;
+            Element::detachTextToChild(root,1,1, root->text.size()-1);
             parse(root->childs.back());
         }
         return LINKED_SUCCESS;
@@ -98,10 +92,9 @@ int parse(Element *root)
         {
             if (root->text[i] == ';' || root->text[i] == '\n')
             {
-                string statement_block = root->text.substr(i + 1, jindex - (i + 1));
-                root->text.erase(i + 1, 1 + jindex - (i + 1));
-                root->childs.push_back(new Element(root));
-                root->childs.back()->text = statement_block;
+
+                Element::detachTextToChild(root, root->childs.size(), i + 1, jindex);
+
 #if (VERBOSE == 0)
                 cout << "depth:" << root->childs.back()->depth << " no." << root->childs.size() << "\t" << root->childs.back()->text << endl;
 #endif
@@ -111,12 +104,8 @@ int parse(Element *root)
         }
         if (flag == false)
         {
-            string statement_block = root->text.substr(0, jindex);
-            root->text.erase(0, 1 + jindex);
-            root->childs.push_back(new Element(root));
-            root->childs.back()->text = statement_block;
-            if (root->childs.back()->text[0] == '\n')
-                root->childs.back()->text.erase(0, 1);
+            Element::detachTextToChild(root, root->childs.size(), 0, 1 + jindex);
+
 #if (VERBOSE == 0)
             cout << "depth:" << root->childs.back()->depth << " no." << root->childs.size() << "\t" << root->childs.back()->text << endl;
 #endif
