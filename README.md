@@ -7,12 +7,14 @@ A Programming Language called Linked designed for LinkedProcess
 * Easy to use entry library which allows user to feed bytecode and execute.
 * Support multiple data type
 * Allow definition of commonly used data fields.
+* Allow predefined concurrent code blocks.
 
 ## Data type
 ### Fundamental data type
 * int
 * byte
 * float
+* bool
 
 ### Complex data type
 * string
@@ -33,8 +35,19 @@ all announcements of fields and function without parents is treated as defined a
 * while
 * for
 * extern
+* concurrent
+* true
+* false
 
 ## Operators
+* (+ - * /)
+* %
+* ^
+* !
+* .
+* =
+* ++
+* --
 
 ## Fundamental operations
 * Pass Parameters
@@ -44,6 +57,7 @@ all announcements of fields and function without parents is treated as defined a
 * Addressing
 * Comparing
 * Boolean rundown
+
 ## Example syntax
 ```c++
 struct yuv{
