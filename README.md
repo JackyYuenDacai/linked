@@ -17,6 +17,7 @@ A Programming Language called Linked designed for LinkedProcess
 ### Complex data type
 * string
 * matrix
+* struct
 
 all announcements of fields is treated as defined at the beginning of code block.
 all announcements of fields and function without parents is treated as defined as global.
@@ -37,6 +38,10 @@ all announcements of fields and function without parents is treated as defined a
 
 ## Example syntax
 ```c++
+struct yuv{
+    matrix b;
+}
+yuv r = [0,0,0,0];
 matrix a = [0,0,0,0];
 a[0] = 0xD;
 a[1] = 0xC;
