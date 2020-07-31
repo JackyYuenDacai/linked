@@ -2,36 +2,40 @@
 
 A Programming Language called Linked designed for LinkedProcess
 
-What it needs :
-Compile to bytecode
-Easy to use entry library which allows user to feed bytecode and execute.
-Support multiple data type
-Allow definition of commonly used data fields.
+## What it needs :
+* Compile to bytecode
+* Easy to use entry library which allows user to feed bytecode and execute.
+* Support multiple data type
+* Allow definition of commonly used data fields.
 
-##Data type
-###foundamental data type
-int
-byte
-float
+## Data type
+### Foundamental data type
+* int
+* byte
+* float
 
-###complex data type
-string
-matrix
+### Complex data type
+* string
+* matrix
 
 all announcements of fields is treated as defined at the beginning of code block.
 all announcements of fields and function without parents is treated as defined as global.
 
-##Reserved keyword:
-shared
-int
-byte
-float
-string
-matrix
-func
+## Reserved keyword:
+* shared
+* int
+* byte
+* float
+* string
+* matrix
+* func
+* while
+* for
+
+## Operators
 
 
-##Example syntax
+## Example syntax
 ```c++
 matrix a = [0,0,0,0];
 a[0] = 0xD;
