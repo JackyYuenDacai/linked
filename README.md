@@ -9,7 +9,7 @@ A Programming Language called Linked designed for LinkedProcess
 * Allow definition of commonly used data fields.
 
 ## Data type
-### Foundamental data type
+### Fundamental data type
 * int
 * byte
 * float
@@ -32,15 +32,24 @@ all announcements of fields and function without parents is treated as defined a
 * func
 * while
 * for
+* extern
 
 ## Operators
 
-
+## Fundamental operations
+* Pass Parameters
+* Call functions
+* Arithmetic
+* Assign
+* Addressing
+* Comparing
+* Boolean rundown
 ## Example syntax
 ```c++
 struct yuv{
     matrix b;
 }
+extern printHelloWorld();
 yuv r = [0,0,0,0];
 matrix a = [0,0,0,0];
 a[0] = 0xD;
