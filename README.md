@@ -34,6 +34,8 @@ all announcements of fields and function without parents is treated as defined a
 * func
 * while
 * for
+* if
+* else
 * extern
 * concurrent
 * true
@@ -49,6 +51,9 @@ all announcements of fields and function without parents is treated as defined a
 * =
 * ++
 * --
+* &&
+* ||
+* ()
 
 ## Fundamental operations
 * Define functions / structures
