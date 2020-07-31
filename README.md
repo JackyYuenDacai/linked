@@ -50,6 +50,8 @@ all announcements of fields and function without parents is treated as defined a
 * --
 
 ## Fundamental operations
+* Define functions / structures
+* Get return data
 * Pass Parameters
 * Call functions
 * Arithmetic
