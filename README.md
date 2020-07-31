@@ -42,4 +42,10 @@ int d = hello();
 func hello(){
     return 0xF;
 }
+for(int i=0;i<3;i++){
+    a[0]++;
+}
+while(d<0){
+    a[1]++;
+}
 ```
