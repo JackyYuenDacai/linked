@@ -32,5 +32,14 @@ func
 
 Example syntax
 ```c++
-
+matrix a = [0,0,0,0];
+a[0] = 0xD;
+a[1] = 0xC;
+matrix b = [1,1,1,1];
+b[2] = 0xE;
+int c = dot(a,b);
+int d = hello();
+func hello(){
+    return 0xF;
+}
 ```
