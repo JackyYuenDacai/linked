@@ -1,0 +1,12 @@
+shared int completed = 0;
+shared matrix values = [0,0,0];
+func work(int index, int x) {
+    values[index] = x ^ 2;
+    completed++;
+}
+concurrent {
+    work(0, 2);
+    work(1, 3);
+    work(2, 4);
+}
+print(completed, values);

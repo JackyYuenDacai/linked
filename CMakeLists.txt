@@ -1,29 +1,29 @@
-cmake_minimum_required(VERSION 3.13)
-#project name
-project(LinkedProcess)
-
-#head file path
-include_directories(
-    include
-    include/interpreter
-)
-
-#source directory 
-aux_source_directory(src DIR_SRCS)
-aux_source_directory(src/interpreter INT_SRC)
-#set environment variable
-set(SRC
-    ${DIR_SRCS}
-)
-
-#set extern libraries
-set(LIBRARIES
-)
-add_library(linked-log
-    src/log.cpp
-)
-add_executable(interpreter 
-    ${INT_SRC}
-)
-#add link library
-target_link_libraries(interpreter linked-log ${LIBRARIES})
+cmake_minimum_required(VERSION 3.15)
+project(Linked VERSION 1.0 LANGUAGES CXX)
+find_package(Threads REQUIRED)
+add_library(linked_runtime src/compiler.cpp src/bytecode.cpp src/runtime.cpp)
+target_include_directories(linked_runtime PUBLIC include)
+target_compile_features(linked_runtime PUBLIC cxx_std_17)
+target_link_libraries(linked_runtime PUBLIC Threads::Threads)
+add_executable(interpreter src/interpreter/interpreter.cpp)
+target_link_libraries(interpreter PRIVATE linked_runtime)
+if(MSVC)
+  target_compile_options(linked_runtime PRIVATE /W4 /utf-8 /permissive-)
+  target_link_options(interpreter PRIVATE /STACK:16777216)
+else()
+  target_compile_options(linked_runtime PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(language_tests tests/language.cpp)
+  target_link_libraries(language_tests PRIVATE linked_runtime)
+  add_test(NAME language COMMAND language_tests)
+  add_test(NAME example COMMAND interpreter run ${CMAKE_CURRENT_SOURCE_DIR}/examples/original.linked)
+  set_tests_properties(example PROPERTIES PASS_REGULAR_EXPRESSION "25 15 16")
+endif()
+install(TARGETS linked_runtime interpreter)
+install(FILES include/linked.hpp DESTINATION include)
+install(DIRECTORY examples DESTINATION share/linked)
+install(FILES README.md DESTINATION share/linked)
+install(FILES include/linked.hpp DESTINATION share/linked/include)
+install(FILES src/code.hpp DESTINATION share/linked/src)
